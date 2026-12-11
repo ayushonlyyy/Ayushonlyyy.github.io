@@ -251,3 +251,20 @@ footer{border-top:1px solid var(--line);padding:3rem var(--pad) 2.4rem}
 .ft p{color:var(--dim);font-size:.9rem;max-width:34ch}
 .ft .soc2{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-start}
 .ft .soc2 a{padding:.55rem 1rem;min-height:44px;border:1px solid var(--line);borde
+
+/* ===== MOTION ADDITIONS ===== */
+.shoot{position:absolute;top:var(--t);left:var(--l);width:130px;height:1px;background:linear-gradient(90deg,#fff,transparent);opacity:0;transform:rotate(24deg);animation:shoot 13s linear infinite var(--d)}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(24deg)}1.5%{opacity:.9}7%{opacity:0;transform:translate(360px,160px) rotate(24deg)}100%{opacity:0}}
+#hero .rv{opacity:1!important;transform:none!important;transition:none!important}
+body.entered #hero .hero-in>*{animation:heroIn 1.3s var(--ease) both}
+body.entered #hero .hero-in>:nth-child(1){animation-delay:.2s}
+body.entered #hero .hero-in>:nth-child(2){animation-delay:.38s}
+body.entered #hero .hero-in>:nth-child(3){animation-delay:.6s}
+body.entered #hero .hero-in>:nth-child(4){animation-delay:.75s}
+body.entered #hero .hero-in>:nth-child(5){animation-delay:.9s}
+body.entered #hero .hero-in>:nth-child(6){animation-delay:1.05s}
+@keyframes heroIn{from{opacity:0;filter:blur(14px);transform:translateY(28px) scale(.98)}}
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(155,107,255,.17),transparent 62%)}
+.card:hover::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.shoot{display:none}body.entered #hero .hero-in>*{animation:none}}
