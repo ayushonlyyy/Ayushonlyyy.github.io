@@ -9,13 +9,14 @@ const CONFIG = {
 };
 
 // Gallery: swap src for your own images (assets/images/gallery/…). shape: tall | wide | square
+// Gallery: add more photos to assets/images/gallery/ and list them here.
 const GALLERY = [
-  { src: 'assets/images/gallery/astro-1.svg', w: 800, h: 1000, alt: 'Placeholder astrophotography frame, tall crop', cap: 'Frame 01 — replace me' },
-  { src: 'assets/images/gallery/astro-2.svg', w: 1200, h: 800, alt: 'Placeholder astrophotography frame, wide crop', cap: 'Frame 02 — replace me' },
-  { src: 'assets/images/gallery/astro-3.svg', w: 900, h: 900, alt: 'Placeholder astrophotography frame, square crop', cap: 'Frame 03 — replace me' },
-  { src: 'assets/images/gallery/astro-4.svg', w: 1200, h: 700, alt: 'Placeholder astrophotography frame, panoramic crop', cap: 'Frame 04 — replace me' },
-  { src: 'assets/images/gallery/astro-5.svg', w: 800, h: 1100, alt: 'Placeholder astrophotography frame, tall crop', cap: 'Frame 05 — replace me' },
-  { src: 'assets/images/gallery/astro-6.svg', w: 1100, h: 800, alt: 'Placeholder astrophotography frame, wide crop', cap: 'Frame 06 — replace me' },
+  { src: 'assets/images/gallery/astro-1.jpg', w: 841, h: 1000, alt: 'A red Moon during a total lunar eclipse against a black sky', cap: 'Blood Moon' },
+  { src: 'assets/images/gallery/astro-2.jpg', w: 1050, h: 1400, alt: 'A small galaxy with a bright core surrounded by colourful stars', cap: 'Galaxy in a rich star field' },
+  { src: 'assets/images/gallery/astro-3.jpg', w: 837, h: 1100, alt: 'A thin golden crescent Moon with a bright point of light above it', cap: 'Crescent Moon and a bright companion' },
+  { src: 'assets/images/gallery/astro-4.jpg', w: 788, h: 1400, alt: 'Dense stars in a deep blue sky above green tree leaves', cap: 'Stars over the treetops' },
+  { src: 'assets/images/gallery/astro-5.jpg', w: 786, h: 1400, alt: 'Stars and faint clouds of the night sky above climbing plants', cap: 'Night sky over the garden' },
+  { src: 'assets/images/gallery/astro-6.jpg', w: 1220, h: 1183, alt: 'Scattered stars including blue, white and orange ones', cap: 'Colourful stars in a quiet patch of sky' },
 ];
 
 // YouTube: add videos as { id: 'VIDEO_ID', title: 'Exact title' }. Leave empty to show the channel card.
@@ -133,7 +134,7 @@ $('#enterBtn').addEventListener('click', () => {
   audio.addEventListener('loadedmetadata', () => { if (t && t < audio.duration) audio.currentTime = t; }, { once: true });
   audio.preload = 'auto'; audio.load();
   if (!muted) play();
-  loader.classList.add('out'); document.documentElement.classList.remove('locked');
+  document.body.classList.add('entered'); store.set('entered','1'); loader.classList.add('out'); document.documentElement.classList.remove('locked');
   setTimeout(() => { loader.hidden = true; }, 950);
 });
 document.documentElement.classList.add('locked');
@@ -246,3 +247,24 @@ form.addEventListener('submit', async e => {
 /* ---------- Footer year ---------- */
 $('#yr').textContent = new Date().getFullYear();
                    
+
+
+/* ---------- Added: empty-state handling, returning visitors, card spotlight ---------- */
+if (!GALLERY.length) { gal.style.display = 'none'; }
+if (ACHIEVEMENTS.every(a => a.placeholder)) {
+  $('#achievements').style.display = 'none';
+  $$('a[href="#achievements"]').forEach(a => a.style.display = 'none');
+}
+if (/YOUR_/.test(CONFIG.formEndpoint)) {
+  $('#form').style.display = 'none';
+  $('.contact').style.gridTemplateColumns = '1fr';
+}
+if (store.get('entered') === '1') {
+  loader.hidden = true; loader.classList.add('out'); entered = true;
+  document.documentElement.classList.remove('locked'); document.body.classList.add('entered');
+}
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.card'); if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true });
